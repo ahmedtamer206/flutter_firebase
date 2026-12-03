@@ -1,3 +1,4 @@
+import 'package:flutter_firebase/components/textformfeild.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
@@ -8,9 +9,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final email = TextEditingController();
-  final password = TextEditingController();
-  bool hidePassword = true;
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -59,83 +57,11 @@ class _LoginPageState extends State<LoginPage> {
                   SizedBox(height: 15.0),
                   Text("Email"),
                   SizedBox(height: 10.0),
-                  TextFormField(
-                    style: TextStyle(color: Colors.blue),
-                    cursorColor: Colors.blue,
-                    decoration: InputDecoration(
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(25),
-                        borderSide: BorderSide(color: Colors.blue),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(35),
-                        borderSide: BorderSide(color: Colors.blue),
-                      ),
-
-                      filled: true,
-                      fillColor: Colors.grey[200],
-                      prefixIcon: Icon(Icons.email_outlined),
-                      prefixIconColor: Colors.blue,
-                      label: Text(
-                        "Enter your Email",
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: const Color.fromARGB(111, 0, 0, 0),
-                        ),
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                    ),
-                  ),
+                  EmailForm(label: "Enter Your email"),
                   SizedBox(height: 10.0),
                   Text("Password"),
                   SizedBox(height: 10.0),
-                  TextFormField(
-                    style: TextStyle(color: Colors.blue),
-                    cursorColor: Colors.blue,
-                    controller: password,
-                    obscureText: hidePassword,
-                    decoration: InputDecoration(
-                      floatingLabelBehavior: FloatingLabelBehavior.auto,
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(25),
-                        borderSide: BorderSide(color: Colors.blue),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(35),
-                        borderSide: BorderSide(color: Colors.blue),
-                      ),
-                      suffixIcon: IconButton(
-                        color: Colors.blue,
-                        onPressed: () {
-                          setState(() {
-                            hidePassword = !hidePassword;
-                          });
-                        },
-                        icon: Icon(
-                          hidePassword
-                              ? Icons.visibility_off
-                              : Icons.visibility,
-                        ),
-                      ),
-                      filled: true,
-                      fillColor: Colors.grey[200],
-
-                      prefixIcon: Icon(Icons.lock_outlined),
-                      prefixIconColor: Colors.blue,
-                      label: Text(
-                        "Enter your Password",
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: const Color.fromARGB(111, 0, 0, 0),
-                        ),
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                    ),
-                  ),
+                  PassForm(label: "Enter Your Password"),
                   SizedBox(height: 10.0),
                   TextButton(
                     onPressed: () {},
@@ -174,6 +100,34 @@ class _LoginPageState extends State<LoginPage> {
                     ],
                   ),
                 ],
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.blueAccent,
+                ),
+                onPressed: () {},
+                child: Text("Login with google"),
+              ),
+              SizedBox(height: 20.0),
+              InkWell(
+                onTap: () {},
+                child: Center(
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: "Dont have account? "),
+
+                        TextSpan(
+                          text: "Register",
+                          style: TextStyle(
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
