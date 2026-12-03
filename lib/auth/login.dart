@@ -8,12 +8,15 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final email = TextEditingController();
+  final password = TextEditingController();
+  bool hidePassword = true;
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
         body: Container(
-          padding: EdgeInsets.all(10),
+          padding: EdgeInsets.all(25),
           child: ListView(
             children: [
               Column(
@@ -22,39 +25,63 @@ class _LoginPageState extends State<LoginPage> {
                   SizedBox(height: 50.0),
                   Center(
                     child: Container(
-                      width: 70.0,
-                      height: 70.0,
-                      padding: EdgeInsets.all(10),
+                      width: 100.0,
+                      height: 100.0,
+                      padding: EdgeInsets.all(0),
                       alignment: Alignment.center,
 
                       decoration: BoxDecoration(
                         color: Colors.grey[300],
                         borderRadius: BorderRadius.circular(70),
                       ),
-                      child: Image.asset(
-                        "assets/images/6014570621506883297_121.jpg",
-                        width: 50.0,
-                        height: 50.0,
-                        // fit: BoxFit.fill,
+                      child: CircleAvatar(
+                        radius: 45,
+                        backgroundImage: AssetImage(
+                          "assets/images/6014570621506883297_121.jpg",
+                        ),
                       ),
                     ),
                   ),
-                  Text("Login", style: TextStyle(fontSize: 30.0)),
-                  SizedBox(height: 10.0),
-                  Text(
-                    "Login to continue using the app",
-                    style: TextStyle(color: Colors.grey),
+                  SizedBox(height: 30.0),
+                  Center(
+                    child: Text(
+                      "Welcome To todoit",
+                      style: TextStyle(fontSize: 30.0),
+                    ),
                   ),
+                  SizedBox(height: 10.0),
+                  Center(
+                    child: Text(
+                      "Please, Login to continue",
+                      style: TextStyle(color: Colors.grey, fontSize: 15),
+                    ),
+                  ),
+                  SizedBox(height: 15.0),
                   Text("Email"),
                   SizedBox(height: 10.0),
                   TextFormField(
+                    cursorColor: Colors.blue,
                     decoration: InputDecoration(
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(25),
+                        borderSide: BorderSide(color: Colors.blue),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(35),
+                        borderSide: BorderSide(color: Colors.blue),
+                      ),
+
                       filled: true,
                       fillColor: Colors.grey[200],
-                      hint: Text("Enter your Email"),
+                      label: Text(
+                        "Enter your Password",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: const Color.fromARGB(111, 0, 0, 0),
+                        ),
+                      ),
                       border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(50),
-                        borderSide: BorderSide(color: Colors.grey)
+                        borderRadius: BorderRadius.circular(20),
                       ),
                     ),
                   ),
@@ -62,10 +89,65 @@ class _LoginPageState extends State<LoginPage> {
                   Text("Password"),
                   SizedBox(height: 10.0),
                   TextFormField(
+                    cursorColor: Colors.blue,
+                    controller: password,
+                    obscureText: hidePassword,
                     decoration: InputDecoration(
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(25),
+                        borderSide: BorderSide(color: Colors.blue),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(35),
+                        borderSide: BorderSide(color: Colors.blue),
+                      ),
+                      suffixIcon: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            hidePassword = !hidePassword;
+                          });
+                        },
+                        icon: Icon(
+                          hidePassword
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                        ),
+                      ),
                       filled: true,
-                      fillColor: Colors.grey[400],
-                      hint: Text("Enter your Password"),
+                      fillColor: Colors.grey[200],
+                      label: Text(
+                        "Enter your Password",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: const Color.fromARGB(111, 0, 0, 0),
+                        ),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 10.0),
+                  TextButton(
+                    onPressed: () {},
+                    child: Text(
+                      "Forgot Password ?",
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      onPressed: () {},
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.lightBlue,
+                        // minimumSize: Size(300, 40),
+                      ),
+
+                      child: Text("Login"),
                     ),
                   ),
                 ],
