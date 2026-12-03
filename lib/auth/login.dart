@@ -93,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: password,
                     obscureText: hidePassword,
                     decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.auto,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(25),
                         borderSide: BorderSide(color: Colors.blue),
@@ -149,6 +150,20 @@ class _LoginPageState extends State<LoginPage> {
 
                       child: Text("Login"),
                     ),
+                  ),
+                  SizedBox(height: 20.0),
+                  Row(
+                    children: [
+                      Expanded(child: Divider(thickness: 1.0)),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6.0),
+                        child: Text(
+                          "Or Login With",
+                          style: TextStyle(fontSize: 13),
+                        ),
+                      ),
+                      Expanded(child: Divider(thickness: 1.0)),
+                    ],
                   ),
                 ],
               ),
