@@ -60,6 +60,7 @@ class _LoginPageState extends State<LoginPage> {
                   Text("Email"),
                   SizedBox(height: 10.0),
                   TextFormField(
+                    style: TextStyle(color: Colors.blue),
                     cursorColor: Colors.blue,
                     decoration: InputDecoration(
                       enabledBorder: OutlineInputBorder(
@@ -73,8 +74,10 @@ class _LoginPageState extends State<LoginPage> {
 
                       filled: true,
                       fillColor: Colors.grey[200],
+                      prefixIcon: Icon(Icons.email_outlined),
+                      prefixIconColor: Colors.blue,
                       label: Text(
-                        "Enter your Password",
+                        "Enter your Email",
                         style: TextStyle(
                           fontSize: 12,
                           color: const Color.fromARGB(111, 0, 0, 0),
@@ -89,6 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                   Text("Password"),
                   SizedBox(height: 10.0),
                   TextFormField(
+                    style: TextStyle(color: Colors.blue),
                     cursorColor: Colors.blue,
                     controller: password,
                     obscureText: hidePassword,
@@ -103,6 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                         borderSide: BorderSide(color: Colors.blue),
                       ),
                       suffixIcon: IconButton(
+                        color: Colors.blue,
                         onPressed: () {
                           setState(() {
                             hidePassword = !hidePassword;
@@ -116,6 +121,9 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                       filled: true,
                       fillColor: Colors.grey[200],
+
+                      prefixIcon: Icon(Icons.lock_outlined),
+                      prefixIconColor: Colors.blue,
                       label: Text(
                         "Enter your Password",
                         style: TextStyle(
