@@ -12,8 +12,8 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   @override
   void dispose() {
     emailController.dispose();
@@ -55,12 +55,21 @@ class _SignUpPageState extends State<SignUpPage> {
                     controller: emailController,
                     label: "Enter Your username",
                     icon: Icon(Icons.person_2_outlined),
+                    validator: (value) {
+                      if (value == "") {}
+                      return "Error";
+                    },
                   ),
                   SizedBox(height: 10.0),
 
                   Text("Email"),
                   SizedBox(height: 10.0),
                   EmailForm(
+                    validator: (value) {
+                      if (value == "") {
+                        return "Error";
+                      }
+                    },
                     controller: emailController,
                     label: "Enter Your email",
                     icon: Icon(Icons.email_outlined),

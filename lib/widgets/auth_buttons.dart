@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class LoginButton extends StatefulWidget {
   const LoginButton({super.key, required this.textButton, this.onPressed});
   final dynamic textButton;
-  final Function()? onPressed;
+  final VoidCallback? onPressed;
 
   @override
   State<LoginButton> createState() => _LoginButtonState();

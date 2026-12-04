@@ -8,14 +8,17 @@ class EmailForm extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.controller,
+    required this.validator,
   });
   final String label;
   final TextEditingController controller;
   final Widget icon;
+  final String? Function(String? value)? validator;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      validator: validator,
       controller: controller,
       style: TextStyle(color: Colors.blue),
       cursorColor: Colors.blue,
