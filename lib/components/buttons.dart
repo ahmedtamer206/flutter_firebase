@@ -1,23 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 
 class LoginButton extends StatefulWidget {
-  const LoginButton({super.key, required this.textButton , this.onPressed});
+  const LoginButton({super.key, required this.textButton, this.onPressed});
   final dynamic textButton;
   final Function()? onPressed;
-
 
   @override
   State<LoginButton> createState() => _LoginButtonState();
 }
 
 class _LoginButtonState extends State<LoginButton> {
-
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: FilledButton(
-        onPressed: () {},
+        onPressed: widget.onPressed,
         style: FilledButton.styleFrom(
           backgroundColor: Colors.lightBlue,
           // minimumSize: Size(300, 40),
@@ -36,7 +34,7 @@ class LogInGoogle extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       style: FilledButton.styleFrom(backgroundColor: Colors.blueAccent),
-      onPressed: (){}  ,
+      onPressed: () {},
       child: Text("Login with google"),
     );
   }

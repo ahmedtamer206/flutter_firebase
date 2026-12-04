@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase/components/buttons.dart';
 import 'package:flutter_firebase/components/customlogoauth.dart';
 import 'package:flutter_firebase/components/textformfeild.dart';
+import 'package:flutter_firebase/homepage.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -12,8 +13,15 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  final email = TextEditingController();
-  final password = TextEditingController();
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +54,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   Text("Username"),
                   SizedBox(height: 10.0),
                   EmailForm(
+                    controller: emailController,
                     label: "Enter Your username",
                     icon: Icon(Icons.person_2_outlined),
                   ),
@@ -54,13 +63,17 @@ class _SignUpPageState extends State<SignUpPage> {
                   Text("Email"),
                   SizedBox(height: 10.0),
                   EmailForm(
+                    controller: emailController,
                     label: "Enter Your email",
                     icon: Icon(Icons.email_outlined),
                   ),
                   SizedBox(height: 10.0),
                   Text("Password"),
                   SizedBox(height: 10.0),
-                  PassForm(label: "Enter Your Password"),
+                  PassForm(
+                    label: "Enter Your Password",
+                    controller: passwordController,
+                  ),
 
                   SizedBox(height: 20.0),
                   LoginButton(
@@ -69,9 +82,10 @@ class _SignUpPageState extends State<SignUpPage> {
                       try {
                         final credential = await FirebaseAuth.instance
                             .createUserWithEmailAndPassword(
-                              email: email.text,
-                              password: password.text,
+                              email: emailController.text,
+                              password: passwordController.text,
                             );
+                        Navigator.of(context).pushReplacementNamed("home");
                       } on FirebaseAuthException catch (e) {
                         if (e.code == 'weak-password') {
                           debugPrint('The password provided is too weak.');

@@ -1,6 +1,6 @@
 // ignore_for_file: prefer_const_literals_to_create_immutables
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
-
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -13,14 +13,24 @@ class _HomepageState extends State<Homepage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: const Text('Firebase Install'),
-          actions: [],
-        ),
-        body: ListView(
-          children: [
-            // Text("How Are You", style: )
-          ],
-        ));
+      appBar: AppBar(
+        title: const Text('Firebase Install'),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              await FirebaseAuth.instance.signOut();
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil("login", ((route) => false));
+            },
+            icon: Icon(Icons.exit_to_app),
+          ),
+        ],
+      ),
+      body: ListView(
+        children: [
+          // Text("How Are You", style: )
+        ],
+      ),
+    );
   }
 }

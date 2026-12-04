@@ -3,17 +3,20 @@ import 'package:material_ui/material_ui.dart';
 //!email form:
 
 class EmailForm extends StatelessWidget {
-  const EmailForm({super.key, required this.label , required this.icon});
+  const EmailForm({
+    super.key,
+    required this.label,
+    required this.icon,
+    required this.controller,
+  });
   final String label;
-  final dynamic icon;
+  final TextEditingController controller;
+  final Widget icon;
 
   @override
   Widget build(BuildContext context) {
-    final email = TextEditingController();
-    
-
     return TextFormField(
-      controller: email,
+      controller: controller,
       style: TextStyle(color: Colors.blue),
       cursorColor: Colors.blue,
       decoration: InputDecoration(
@@ -46,55 +49,69 @@ class EmailForm extends StatelessWidget {
 //!password form:
 
 class PassForm extends StatefulWidget {
-  const PassForm({super.key, required this.label});
+  const PassForm({super.key, required this.label, required this.controller});
+
   final String label;
+  final TextEditingController controller;
 
   @override
   State<PassForm> createState() => _PassFormState();
 }
 
 class _PassFormState extends State<PassForm> {
-  final password = TextEditingController();
   bool hidePassword = true;
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      style: TextStyle(color: Colors.blue),
+      controller: widget.controller,
+      style: const TextStyle(color: Colors.blue, fontSize: 15),
       cursorColor: Colors.blue,
-      controller: password,
       obscureText: hidePassword,
       decoration: InputDecoration(
         floatingLabelBehavior: FloatingLabelBehavior.auto,
+
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(25),
-          borderSide: BorderSide(color: Colors.blue),
+          borderSide: const BorderSide(color: Colors.blue, width: 1),
         ),
+
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(35),
-          borderSide: BorderSide(color: Colors.blue),
+          borderRadius: BorderRadius.circular(25),
+          borderSide: const BorderSide(color: Colors.blue, width: 1.8),
         ),
+
+        filled: true,
+        fillColor: Colors.grey[200],
+
+        prefixIcon: const Icon(Icons.lock_outline),
+        prefixIconColor: Colors.blue,
+
         suffixIcon: IconButton(
           color: Colors.blue,
+          splashRadius: 20,
+          tooltip: hidePassword ? "Show password" : "Hide password",
           onPressed: () {
             setState(() {
               hidePassword = !hidePassword;
             });
           },
-          icon: Icon(hidePassword ? Icons.visibility_off : Icons.visibility),
-        ),
-        filled: true,
-        fillColor: Colors.grey[200],
-
-        prefixIcon: Icon(Icons.lock_outlined),
-        prefixIconColor: Colors.blue,
-        label: Text(
-          widget.label,
-          style: TextStyle(
-            fontSize: 12,
-            color: const Color.fromARGB(111, 0, 0, 0),
+          icon: Icon(
+            hidePassword
+                ? Icons.visibility_off_outlined
+                : Icons.visibility_outlined,
           ),
         ),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
+
+        label: Text(
+          widget.label,
+          style: const TextStyle(
+            fontSize: 12,
+            color: Color.fromARGB(111, 0, 0, 0),
+          ),
+        ),
+
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(25)),
       ),
     );
   }

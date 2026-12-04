@@ -4,13 +4,23 @@ import 'package:flutter_firebase/components/textformfeild.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, this.controller});
+  final TextEditingController? controller;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
 
 class _LoginPageState extends State<LoginPage> {
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    super.dispose();
+  }
+
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -42,13 +52,17 @@ class _LoginPageState extends State<LoginPage> {
                   Text("Email"),
                   SizedBox(height: 10.0),
                   EmailForm(
+                    controller: emailController,
                     label: "Enter Your email",
                     icon: Icon(Icons.email_outlined),
                   ),
                   SizedBox(height: 10.0),
                   Text("Password"),
                   SizedBox(height: 10.0),
-                  PassForm(label: "Enter Your Password"),
+                  PassForm(
+                    label: "Enter Your Password",
+                    controller: passwordController,
+                  ),
                   SizedBox(height: 10.0),
                   TextButton(
                     onPressed: () {},

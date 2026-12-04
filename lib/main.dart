@@ -45,7 +45,9 @@ class _MainAppState extends State<MainApp> {
       ),
 
       debugShowCheckedModeBanner: false,
-      home: LoginPage(),
+      home: FirebaseAuth.instance.currentUser == null
+          ? LoginPage()
+          : Homepage(),
       routes: {
         "signup": (context) => SignUpPage(),
         "login": (context) => LoginPage(),
