@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase/auth/login.dart';
+import 'package:flutter_firebase/auth/signup.dart';
+import 'package:flutter_firebase/homepage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -10,8 +13,25 @@ void main() async {
   runApp(const MainApp());
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends StatefulWidget {
   const MainApp({super.key});
+
+  @override
+  State<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends State<MainApp> {
+  @override
+  void initState() {
+    FirebaseAuth.instance.authStateChanges().listen((User? user) {
+      if (user == null) {
+        debugPrint('User is currently signed out!');
+      } else {
+        debugPrint('User is signed in!');
+      }
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +46,11 @@ class MainApp extends StatelessWidget {
 
       debugShowCheckedModeBanner: false,
       home: LoginPage(),
+      routes: {
+        "signup": (context) => SignUpPage(),
+        "login": (context) => LoginPage(),
+        "home": (context) => Homepage(),
+      },
     );
   }
 }

@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 //!email form:
 
 class EmailForm extends StatelessWidget {
-  const EmailForm({super.key, required this.label});
+  const EmailForm({super.key, required this.label , required this.icon});
   final String label;
+  final dynamic icon;
 
   @override
   Widget build(BuildContext context) {
     final email = TextEditingController();
+    
 
     return TextFormField(
       controller: email,
@@ -26,7 +28,7 @@ class EmailForm extends StatelessWidget {
 
         filled: true,
         fillColor: Colors.grey[200],
-        prefixIcon: Icon(Icons.email_outlined),
+        prefixIcon: icon,
         prefixIconColor: Colors.blue,
         label: Text(
           label,

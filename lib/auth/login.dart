@@ -1,3 +1,5 @@
+import 'package:flutter_firebase/components/buttons.dart';
+import 'package:flutter_firebase/components/customlogoauth.dart';
 import 'package:flutter_firebase/components/textformfeild.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -21,25 +23,7 @@ class _LoginPageState extends State<LoginPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 50.0),
-                  Center(
-                    child: Container(
-                      width: 100.0,
-                      height: 100.0,
-                      padding: EdgeInsets.all(0),
-                      alignment: Alignment.center,
-
-                      decoration: BoxDecoration(
-                        color: Colors.grey[300],
-                        borderRadius: BorderRadius.circular(70),
-                      ),
-                      child: CircleAvatar(
-                        radius: 45,
-                        backgroundImage: AssetImage(
-                          "assets/images/6014570621506883297_121.jpg",
-                        ),
-                      ),
-                    ),
-                  ),
+                  LogoAuth(),
                   SizedBox(height: 30.0),
                   Center(
                     child: Text(
@@ -57,7 +41,10 @@ class _LoginPageState extends State<LoginPage> {
                   SizedBox(height: 15.0),
                   Text("Email"),
                   SizedBox(height: 10.0),
-                  EmailForm(label: "Enter Your email"),
+                  EmailForm(
+                    label: "Enter Your email",
+                    icon: Icon(Icons.email_outlined),
+                  ),
                   SizedBox(height: 10.0),
                   Text("Password"),
                   SizedBox(height: 10.0),
@@ -73,18 +60,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton(
-                      onPressed: () {},
-                      style: FilledButton.styleFrom(
-                        backgroundColor: Colors.lightBlue,
-                        // minimumSize: Size(300, 40),
-                      ),
-
-                      child: Text("Login"),
-                    ),
-                  ),
+                  LoginButton(textButton: Text("Login")),
                   SizedBox(height: 20.0),
                   Row(
                     children: [
@@ -99,18 +75,15 @@ class _LoginPageState extends State<LoginPage> {
                       Expanded(child: Divider(thickness: 1.0)),
                     ],
                   ),
+                  SizedBox(height: 20.0),
                 ],
               ),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
-                ),
-                onPressed: () {},
-                child: Text("Login with google"),
-              ),
+              LogInGoogle(),
               SizedBox(height: 20.0),
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  Navigator.of(context).pushReplacementNamed("signup");
+                },
                 child: Center(
                   child: Text.rich(
                     TextSpan(
