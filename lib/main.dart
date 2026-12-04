@@ -1,6 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase/auth/login.dart';
 import 'package:flutter_firebase/auth/signup.dart';
+import 'package:flutter_firebase/core/theme/app_theme.dart';
 import 'package:flutter_firebase/homepage.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -23,6 +24,7 @@ class MainApp extends StatefulWidget {
 class _MainAppState extends State<MainApp> {
   @override
   void initState() {
+    super.initState();
     FirebaseAuth.instance.authStateChanges().listen((User? user) {
       if (user == null) {
         debugPrint('User is currently signed out!');
@@ -30,19 +32,12 @@ class _MainAppState extends State<MainApp> {
         debugPrint('User is signed in!');
       }
     });
-    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-        brightness: Brightness.light,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.teal,
-          brightness: Brightness.light,
-        ),
-      ),
+      theme: AppTheme.lightTheme,
 
       debugShowCheckedModeBanner: false,
       home: FirebaseAuth.instance.currentUser == null

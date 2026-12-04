@@ -1,6 +1,6 @@
-import 'package:flutter_firebase/components/buttons.dart';
-import 'package:flutter_firebase/components/customlogoauth.dart';
-import 'package:flutter_firebase/components/textformfeild.dart';
+import 'package:flutter_firebase/widgets/auth_buttons.dart';
+import 'package:flutter_firebase/widgets/avatar.dart';
+import 'package:flutter_firebase/widgets/textformfeild.dart';
 import 'package:material_ui/material_ui.dart';
 
 class LoginPage extends StatefulWidget {
@@ -12,6 +12,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
   @override
   void dispose() {
     emailController.dispose();
@@ -19,8 +21,6 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return SafeArea(

@@ -1,8 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_firebase/components/buttons.dart';
-import 'package:flutter_firebase/components/customlogoauth.dart';
-import 'package:flutter_firebase/components/textformfeild.dart';
-import 'package:flutter_firebase/homepage.dart';
+import 'package:flutter_firebase/widgets/auth_buttons.dart';
+import 'package:flutter_firebase/widgets/avatar.dart';
+import 'package:flutter_firebase/widgets/textformfeild.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -13,15 +12,14 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
   }
-
-  final emailController = TextEditingController();
-  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -80,11 +78,14 @@ class _SignUpPageState extends State<SignUpPage> {
                     textButton: Text("SignUp"),
                     onPressed: () async {
                       try {
-                        final credential = await FirebaseAuth.instance
+                        await FirebaseAuth.instance
                             .createUserWithEmailAndPassword(
                               email: emailController.text,
                               password: passwordController.text,
                             );
+
+                        if (!context.mounted) return;
+
                         Navigator.of(context).pushReplacementNamed("home");
                       } on FirebaseAuthException catch (e) {
                         if (e.code == 'weak-password') {
