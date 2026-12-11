@@ -3,12 +3,16 @@ import 'package:flutter_firebase/auth/login.dart';
 import 'package:flutter_firebase/auth/signup.dart';
 import 'package:flutter_firebase/core/theme/app_theme.dart';
 import 'package:flutter_firebase/homepage.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  await GoogleSignIn.instance.initialize(
+    serverClientId: '153506082555-j820u8ufboj5cgavoveqvffhpl93n4n9.apps.googleusercontent.com',
+  );
+  debugPrint("init done");
   await Firebase.initializeApp();
 
   runApp(const MainApp());
@@ -40,9 +44,11 @@ class _MainAppState extends State<MainApp> {
       theme: AppTheme.lightTheme,
 
       debugShowCheckedModeBanner: false,
-      home: FirebaseAuth.instance.currentUser == null
-          ? LoginPage()
-          : Homepage(),
+      home:
+          (FirebaseAuth.instance.currentUser != null &&
+              FirebaseAuth.instance.currentUser!.emailVerified)
+          ? Homepage()
+          : LoginPage(),
       routes: {
         "signup": (context) => SignUpPage(),
         "login": (context) => LoginPage(),

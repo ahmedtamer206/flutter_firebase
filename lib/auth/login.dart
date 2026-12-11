@@ -1,3 +1,4 @@
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase/widgets/auth_buttons.dart';
 import 'package:flutter_firebase/widgets/avatar.dart';
@@ -20,6 +21,23 @@ class _LoginPageState extends State<LoginPage> {
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
+  }
+
+  Future<UserCredential> signInWithGoogle() async {
+    // Trigger the authentication flow
+    final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+        .authenticate();
+
+    // Obtain the auth details from the request
+    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+    // Create a new credential
+    final credential = GoogleAuthProvider.credential(
+      idToken: googleAuth.idToken,
+    );
+
+    // Once signed in, return the UserCredential
+    return await FirebaseAuth.instance.signInWithCredential(credential);
   }
 
   @override
@@ -59,7 +77,7 @@ class _LoginPageState extends State<LoginPage> {
                     EmailForm(
                       validator: (value) {
                         if (value == "") {
-                          return "Error";
+                          return "Feild can not be embty";
                         }
                         return null;
                       },
@@ -71,6 +89,12 @@ class _LoginPageState extends State<LoginPage> {
                     Text("Password"),
                     SizedBox(height: 10.0),
                     PassForm(
+                      validator: (value) {
+                        if (value == "") {
+                          return "Feild can not be embty";
+                        }
+                        return null;
+                      },
                       label: "Enter Your Password",
                       controller: passwordController,
                     ),
@@ -90,23 +114,34 @@ class _LoginPageState extends State<LoginPage> {
                       onPressed: () async {
                         if (formState.currentState!.validate()) {
                           try {
-                            await FirebaseAuth.instance
+                            final credential = await FirebaseAuth.instance
                                 .signInWithEmailAndPassword(
-                                  email: emailController.text,
+                                  email: emailController.text.trim(),
                                   password: passwordController.text,
                                 );
+
+                            //! Refresh user data from Firebase
+                            await credential.user!.reload();
+
+                            final user = FirebaseAuth.instance.currentUser;
+
                             if (!context.mounted) return;
 
-                            Navigator.of(context).pushReplacementNamed("home");
-                          } on FirebaseAuthException catch (e) {
-                            if (e.code == 'user-not-found') {
-                              debugPrint("No user");
-                            } else if (e.code == 'wrong-password') {
-                              debugPrint("No user");
+                            if (user!.emailVerified) {
+                              Navigator.of(context)
+                                  .pushReplacementNamed("home");
+                            } else {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    "Please verify your email first",
+                                  ),
+                                ),
+                              );
                             }
+                          } on FirebaseAuthException catch (e) {
+                            debugPrint(e.code);
                           }
-                        } else {
-                          debugPrint("Error");
                         }
                       },
                     ),
@@ -128,7 +163,7 @@ class _LoginPageState extends State<LoginPage> {
                   ],
                 ),
               ),
-              LogInGoogle(),
+              LogInGoogle(onPressed: signInWithGoogle),
               SizedBox(height: 20.0),
               InkWell(
                 onTap: () {

@@ -28,13 +28,15 @@ class _LoginButtonState extends State<LoginButton> {
 }
 
 class LogInGoogle extends StatelessWidget {
-  const LogInGoogle({super.key});
+  const LogInGoogle({super.key, this.onPressed});
+
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
       style: FilledButton.styleFrom(backgroundColor: Colors.blueAccent),
-      onPressed: () {},
+      onPressed: onPressed,
       child: Text("Login with google"),
     );
   }

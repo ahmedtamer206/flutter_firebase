@@ -19,6 +19,7 @@ class _HomepageState extends State<Homepage> {
           IconButton(
             onPressed: () async {
               await FirebaseAuth.instance.signOut();
+              if (!context.mounted) return;
               Navigator.of(context)
                   .pushNamedAndRemoveUntil("login", ((route) => false));
             },
@@ -28,7 +29,14 @@ class _HomepageState extends State<Homepage> {
       ),
       body: ListView(
         children: [
-          // Text("How Are You", style: )
+          FirebaseAuth.instance.currentUser!.emailVerified
+              ? Text("Hello User")
+              : FilledButton(
+                  onPressed: () {
+                    FirebaseAuth.instance.currentUser!.sendEmailVerification();
+                  },
+                  child: Text("Please verify your email"),
+                ),
         ],
       ),
     );

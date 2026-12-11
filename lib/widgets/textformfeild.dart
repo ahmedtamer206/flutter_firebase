@@ -52,7 +52,14 @@ class EmailForm extends StatelessWidget {
 //!password form:
 
 class PassForm extends StatefulWidget {
-  const PassForm({super.key, required this.label, required this.controller});
+  const PassForm({
+    super.key,
+    required this.label,
+    required this.controller,
+    required this.validator,
+  });
+
+  final String? Function(String? value)? validator;
 
   final String label;
   final TextEditingController controller;
@@ -67,6 +74,7 @@ class _PassFormState extends State<PassForm> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      validator: widget.validator,
       controller: widget.controller,
       style: const TextStyle(color: Colors.blue, fontSize: 15),
       cursorColor: Colors.blue,
