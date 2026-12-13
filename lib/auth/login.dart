@@ -23,21 +23,28 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  Future<UserCredential> signInWithGoogle() async {
-    // Trigger the authentication flow
-    final GoogleSignInAccount googleUser = await GoogleSignIn.instance
-        .authenticate();
+  Future signInWithGoogle() async {
+    try {
+      final googleUser = await GoogleSignIn.instance.authenticate();
 
-    // Obtain the auth details from the request
-    final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+      final googleAuth = googleUser.authentication;
 
-    // Create a new credential
-    final credential = GoogleAuthProvider.credential(
-      idToken: googleAuth.idToken,
-    );
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
 
-    // Once signed in, return the UserCredential
-    return await FirebaseAuth.instance.signInWithCredential(credential);
+      await FirebaseAuth.instance.signInWithCredential(credential);
+
+      if (!mounted) return;
+
+      Navigator.of(context).pushNamedAndRemoveUntil("home", (route) => false);
+    } on GoogleSignInException catch (e) {
+      debugPrint('Google sign-in failed: ${e.code}');
+      return null;
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Firebase auth failed: ${e.code}');
+      return null;
+    }
   }
 
   @override
