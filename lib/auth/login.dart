@@ -107,7 +107,14 @@ class _LoginPageState extends State<LoginPage> {
                     ),
                     SizedBox(height: 10.0),
                     TextButton(
-                      onPressed: () {},
+                      onPressed: () async {
+                        await FirebaseAuth.instance.sendPasswordResetEmail(
+                          email: emailController.text,
+                        );
+                        if (!context.mounted) return;
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(SnackBar(content: Text("Done")));
+                      },
                       child: Text(
                         "Forgot Password ?",
                         style: TextStyle(
